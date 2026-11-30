@@ -2,6 +2,10 @@
 
 ### 📝 [Paper](https://arxiv.org/abs/2504.07549) | 🌐 [Project Page](https://zhangbingliang2019.github.io/STeP/)
 
+**Authors:** Bingliang Zhang<sup>1,*</sup>, Zihui Wu<sup>1,*</sup>, Berthy T. Feng<sup>1</sup>, Yang Song<sup>2</sup>, Yisong Yue<sup>1</sup>, Katherine L. Bouman<sup>1</sup>
+
+<sup>1</sup> California Institute of Technology · <sup>2</sup> Meta · * Equal contribution
+
 ![Overview of STeP](README.assets/teaser.png)
 
 ## 🔥 Introduction
