@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>STeP: A Framework for Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors</title>
+        <title>STeP: Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors</title>
         <link rel="icon" href="step.png">
         <link rel="stylesheet" href="fonts/avenir-next/stylesheet.css">
         <link rel="stylesheet" href="fonts/segoe-print/stylesheet.css">
@@ -20,9 +20,8 @@
     <body>
         <div id="main">
             <div id="title" class="x-gradient-font">
-                <span style="font-size: 39px;"><span style="font-variant: small-caps;">STeP</span>: A Framework for Solving Scientific Video</span><br>
-                <!-- <span style="font-size: 43px;">Scientific Video Inverse Problems</span><br> -->
-                <span style="font-size: 39px;">Inverse Problems with Spatiotemporal Diffusion Priors</span>
+                <span style="font-size: 39px;"><span style="font-variant: small-caps;">STeP</span>: Solving Scientific Video Inverse Problems</span><br>
+                <span style="font-size: 39px;">with Spatiotemporal Diffusion Priors</span>
             </div>
             <div id="authors">
                 <div><a class="link" href="https://zhangbingliang2019.github.io/">Bingliang Zhang</a><sup>1,*</sup></div>
@@ -35,79 +34,71 @@
             <div id="institution">
                 <div><sup>1</sup><a class="link" href="https://cms.caltech.edu/">California Institute of Technology</a></div>
                 <div><sup>2</sup><a class="link" href="https://openai.com/">OpenAI</a></div>
-                <div><sup>*</sup >Equal contribution</div>
+                <div><sup>*</sup>Equal contribution</div>
             </div>
             <div class="x-center-text" style="font-size: 20px; font-weight: 700; color: #5f5f5f;">
-                in submission
+                Accepted at Transactions on Machine Learning Research (TMLR)
             </div>
             <div id="links">
-                <div><a id="paper" href="https://arxiv.org/pdf/2504.07549">Paper</a></div>
-                <div><a id="arxiv" href="https://arxiv.org/abs/2504.07549">Arxiv</a></div>
+                <div><a id="paper" href="https://arxiv.org/pdf/2504.07549">arXiv PDF</a></div>
+                <div><a id="arxiv" href="https://arxiv.org/abs/2504.07549">arXiv</a></div>
                 <div><a id="code" href="https://github.com/zhangbingliang2019/STeP">Code</a></div>
             </div>
             <div id="teaser">
-                <div style="width: 100%;"><img src="assets/teaser.png" style="width: 100%;"></div>
+                <div style="width: 100%;"><img src="assets/teaser.png" alt="Overview of STeP for black hole video reconstruction and dynamic MRI" style="width: 100%;"></div>
             </div>
             <div class="x-center-text" style="font-size: 20px; font-weight: 500; color: #3f3f3f;">
-                <b>TL;DR:</b> A general and scalable framework for solving <i><b>video inverse problems</b></i> based on <i><b>spatiotemporal diffusion priors</b></i>,
-                    enabling efficient and high-quality video reconstruction.
+                <b>TL;DR:</b> A learned <i><b>spatiotemporal diffusion prior</b></i> recovers motion from sparse measurements in <i><b>scientific video inverse problems</b></i>.
             </div>
             <div id="abstract" class="x-gradient-block">
-                Reconstructing spatially and temporally coherent videos from time-varying measurements is a fundamental challenge in many scientific domains. A major difficulty arises from the sparsity of measurements, which hinders accurate recovery of temporal dynamics. Existing image diffusion-based methods rely on extracting temporal consistency directly from measurements, limiting their effectiveness on scientific tasks with high spatiotemporal uncertainty. We address this difficulty by proposing a plug-and-play framework that incorporates a learned spatiotemporal diffusion prior. Due to its plug-and-play nature, our framework can be flexibly applied to different video inverse problems without the need for task-specific design and temporal heuristics. We further demonstrate that a spatiotemporal diffusion model can be trained efficiently with limited video data. We validate our approach on two challenging scientific video reconstruction tasks: black hole video reconstruction and dynamic MRI. While baseline methods struggle to provide temporally coherent reconstructions, our approach achieves significantly improved recovery of the spatiotemporal structure of the underlying ground truth videos.
+                Scientific video inverse problems require recovering a dynamic scene from sparse, indirect measurements that often reveal little about its motion. Image diffusion solvers typically couple frames using shared or flow-warped noise and can miss these dynamics. STeP instead uses a learned spatiotemporal diffusion prior: it extends a latent image diffusion model with temporal layers, fine-tunes jointly on images and a limited number of videos, and combines the prior with an existing posterior sampler. On simulated Event Horizon Telescope observations, STeP improves PSNR by 2.62 dB over the strongest image diffusion baseline, recovers temporal dynamics missed by the baselines, and produces distinct reconstructions that fit the data comparably well. On dynamic MRI, the same recipe improves PSNR by 3.83 dB over the strongest baseline at 8× acceleration.
             </div>
 
             <div class="x-section-title"><div class="x-gradient-font">Results <span style="font-size: 40px; font-weight:600;">|</span> Black Hole Video Reconstruction</div></div>
-            <p>We consider an astronomical imaging problem where we recover videos of the rapidly evolving Sagittarius A* black hole from highly sparse interferometric measurements.</p>
+            <p>We reconstruct videos of Sagittarius A* from sparse, simulated Event Horizon Telescope measurements. Each example compares the simulated ground truth, two STeP reconstructions, and an image-diffusion baseline (IDM + BCS).</p>
             <div id="results-bhvr"></div>
+            <p class="x-bh-note"><b>Closest to GT</b> is the STeP reconstruction that most closely matches the simulated reference. <b>Alt. Fit</b> lets you switch between three other reconstructions from the same measurements. They have similar overall structure but show differences in the bright region and how it moves.</p>
 
             <div class="x-section-title"><div class="x-gradient-font">Results <span style="font-size: 40px; font-weight:600;">|</span> Dynamic Magnetic Resonance Imaging</div></div>
-            <p>We also investigate a dynamic magnetic resonance imaging (MRI) problem in cardiology. The reconstructions are given by accelerated sequences that only take 27% of runtime of the original sequences.</p>
+            <p>We reconstruct cardiac motion from undersampled dynamic MRI measurements. Each example compares a reference video with STeP and an image-diffusion baseline (IDM + BCS).</p>
             <div id="results-dmri"></div>
 
             <div class="x-section-title"><div class="x-gradient-font">Methodology</div></div>
             <p>
-                <img src="assets/diagram.png" style="width: 100%;">
+                <img src="assets/diagram.png" alt="STeP combines a learned spatiotemporal prior with the observation model for posterior sampling" style="width: 100%;">
             </p>
             <p>
-                Prior works for solving video inverse problems typically rely on image diffusion priors combined with heuristics to enforce temporal consistency.
-                This is due to the common belief that training a video diffusion model is computationally prohibitive and requires a large amount of video data, which is usually unavailable for scientific problems.
-                Therefore, they opt for using image diffusion priors on single frames and enforce temporal consistency by techniques such as equivariant self-guidance and batch-consistent sampling.
-                These heuristics either rely on extracting optical flow from the measurements or assume a static temporal relationship between the frames.
-                We find that these approaches are limited to image restoration tasks and struggle with faithfully recovering the underlying temporal relationships, particularly for tasks with high temporal uncertainty.
+                Image diffusion solvers typically reconstruct individual frames and use heuristics to couple them across time, such as shared or flow-warped noise.
+                These heuristics can struggle when the measurements contain little information about how the scene evolves.
             </p>
             <p>
-                In this work, we propose a framework for solving scientific video inverse problems called <span style="font-variant: small-caps;">STeP</span>.
-                We first show that it is feasible to train a spatiotemporal diffusion prior by fine-tuning latent video diffusion models from pretrained image diffusion models using limited videos in specific domains.
-                This allows us to leverage the power of video diffusion models without the need for extensive computational resources or large datasets.
-                By combining the prior with the physical knowledge of the inverse problem in a plug-and-play video inverse problem solver, we can effectively solve video inverse problems in a scalable and data-efficient manner.
-                Our framework is designed to be general and scalable, making it applicable to a wide range of video inverse problems.
-                We demonstrate the effectiveness of our approach by applying it to two challenging scientific video inverse problems: black hole video reconstruction and dynamic MRI.
-                Our results show that our framework enables the generation of diverse, high-fidelity video reconstructions that not only fit observations but also recover multi-modal solutions.
+                STeP learns a spatiotemporal prior by adding temporal layers to a pretrained latent image diffusion model and fine-tuning jointly on images and a limited number of domain-specific videos.
+                During inference, STeP combines this prior with the physical measurement model using an existing posterior sampler.
+                The same recipe applies to both simulated black hole video reconstruction and dynamic MRI, without hand-designed rules for temporal consistency.
             </p>
 
             <div class="x-section-title"><div class="x-gradient-font">Video</div></div>
             <p>
-                <iframe width="968" height="545" src="https://www.youtube.com/embed/GyPvuM3eVkw?si=ucZxSxsv3V025urO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <a class="x-video-link" href="https://www.youtube.com/watch?v=GyPvuM3eVkw">
+                    <img src="assets/video-preview.jpg" width="480" height="360" alt="">
+                    <span>▶ Watch on YouTube</span>
+                </a>
             </p>
 
             <div class="x-section-title"><div class="x-gradient-font">Citation</div></div>
             <p>
-                If you find our work interesting, please consider citing our paper:
+                Please cite the TMLR paper:
             </p>
             <p class="bibtex x-gradient-block">
-@misc{zhang2025stepgeneralscalableframework,
-    title={STeP: A General and Scalable Framework for Solving Video Inverse Problems with Spatiotemporal Diffusion Priors}, 
+@article{zhangstep,
+    title={{STeP}: Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors},
     author={Bingliang Zhang and Zihui Wu and Berthy T. Feng and Yang Song and Yisong Yue and Katherine L. Bouman},
-    year={2025},
-    eprint={2504.07549},
-    archivePrefix={arXiv},
-    primaryClass={cs.CV},
-    url={https://arxiv.org/abs/2504.07549}, 
+    journal={Transactions on Machine Learning Research},
 }
             </p>
         </div>
         <div id="bottombar">
-            <div><span style="font-variant: small-caps;">STeP</span>: A Framework for Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors</div>
+            <div><span style="font-variant: small-caps;">STeP</span>: Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors</div>
             <div>Template adopted from <a class="link" href="https://trellis3d.github.io/">Trellis</a> designed by <span>Jianfeng Xiang</span>.</div>
         </div>
     </body>
