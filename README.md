@@ -1,16 +1,18 @@
-# STeP: a framework for solving scientific video inverse problems with spatiotemporal diffusion priors
+# STeP: Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors
 
-### 📝 [Paper](https://arxiv.org/abs/2504.07549) | 🌐 [Project Page](https://zhangbingliang2019.github.io/STeP/)
+### 📝 [arXiv preprint](https://arxiv.org/abs/2504.07549) | 🌐 [Project Page](https://zhangbingliang2019.github.io/STeP/)
 
-![teaser](README.assets/teaser.png)
+Accepted at Transactions on Machine Learning Research (TMLR).
+
+![Overview of STeP](README.assets/teaser.png)
 
 ## 🔥 Introduction
 
-We demonstrate the feasibility of practical and accessible **spatiotemporal diffusion priors** by fine-tuning **latent video diffusion models** from pretrained image diffusion models using limited videos in specific domains. Leveraging this plug-and-play spatiotemporal diffusion prior, we introduce a general and scalable framework for solving video inverse problems. Our framework enables the generation of diverse, high-fidelity video reconstructions that not only fit observations but also recover multi-modal solutions. 
+STeP solves scientific video inverse problems with a learned **spatiotemporal diffusion prior**. It adds temporal layers to a pretrained latent image diffusion model, fine-tunes jointly on images and a limited number of videos, and combines the prior with an existing posterior sampler and a task-specific measurement model. The paper evaluates this approach on simulated Event Horizon Telescope observations of Sagittarius A* and on dynamic cardiac MRI.
 
+The [project page](https://zhangbingliang2019.github.io/STeP/) compares multiple reconstructions of each simulated black hole observation and shows paired MRI results alongside an image-diffusion baseline.
 
-
-## 🚀 Get Started 
+## 🚀 Get Started
 
 ### 1. Prepare the environment
 
@@ -44,13 +46,13 @@ unzip dataset.zip
 rm dataset.zip
 ```
 
-**Notice**: the training and testing dataset of GRMHD simulated blackhole datasets are private, thus we provide 20 generated blackhole video samples as testing data.
+**Note:** The original GRMHD simulation datasets used for training and evaluation are not included. The download provides 20 generated black hole videos for testing.
 
 
 
 ### 3. Solving Inverse Problem with Diffusion Posterior Sampling
 
-Task specific configs are in folder `configs/task`. 
+Task specific configs are in folder `configs/task`.
 
 * specify the VAE decoder and video diffusion model location
 * specify the sampling hyper parameter (e.g. number MCMC steps)
@@ -62,7 +64,7 @@ By default, we will automatically download and use our pretrained models for [bl
 **Sample Command:**
 
 ```
-python sample.py +task=[task-name] gpu=[gpu] task.target_dir=[save_dir] 
+python sample.py +task=[task-name] gpu=[gpu] task.target_dir=[save_dir]
 ```
 
 example commands:
@@ -72,7 +74,7 @@ python sample.py +task=blackhole gpu=0 task.target_dir=exps/blackhole_imaging nu
 python sample.py +task=mri gpu=0 task.target_dir=exps/dynamic_mri num_samples=1
 ```
 
-It will generate `num_samples` in `task.target_dir`.
+For each selected test index, the script saves the reference, simulated observations, and `num_samples` reconstructions in a numbered subdirectory of `task.target_dir`.
 
 
 
@@ -80,7 +82,7 @@ It will generate `num_samples` in `task.target_dir`.
 
 Training configs are in folder `configs/training`.
 
-* prepare the required image and video dataset. 
+* prepare the required image and video dataset.
 * specify the model architecture
 * specify the training hyperparameters (e.g. epochs)
 
@@ -99,7 +101,7 @@ CUDA_VISIBLE_DEVICES=0 python train.py --config-name mri
 
 It will sequentially train:
 
-1. an image VAE model 
+1. an image VAE model
 2. an image diffusion model
 3. a spatiotemporal video diffusion model
 
@@ -107,17 +109,12 @@ It will sequentially train:
 
 ## Citation
 
-If you find our work interesting, please consider citing
+Please cite the TMLR paper:
 
-```
-@misc{zhang2025stepgeneralscalableframework,
-      title={STeP: A General and Scalable Framework for Solving Video Inverse Problems with Spatiotemporal Diffusion Priors}, 
-      author={Bingliang Zhang and Zihui Wu and Berthy T. Feng and Yang Song and Yisong Yue and Katherine L. Bouman},
-      year={2025},
-      eprint={2504.07549},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2504.07549}, 
+```bibtex
+@article{zhangstep,
+    title={{STeP}: Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors},
+    author={Bingliang Zhang and Zihui Wu and Berthy T. Feng and Yang Song and Yisong Yue and Katherine L. Bouman},
+    journal={Transactions on Machine Learning Research},
 }
 ```
-
