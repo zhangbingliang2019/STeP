@@ -1,8 +1,6 @@
 # STeP: Solving Scientific Video Inverse Problems with Spatiotemporal Diffusion Priors
 
-### 📝 [arXiv preprint](https://arxiv.org/abs/2504.07549) | 🌐 [Project Page](https://zhangbingliang2019.github.io/STeP/)
-
-Accepted at Transactions on Machine Learning Research (TMLR).
+### 📝 [Paper](https://arxiv.org/abs/2504.07549) | 🌐 [Project Page](https://zhangbingliang2019.github.io/STeP/)
 
 ![Overview of STeP](README.assets/teaser.png)
 
